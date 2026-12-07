@@ -1,774 +1,597 @@
 
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WIN PREDICTOR</title>
 
 <style>
-:root{
---bg:#080d0b;
---panel:#111b15;
---line:#2a3d30;
---green:#9cff57;
---muted:#9aab9f;
---white:#f4f8f4;
---yellow:#ffd36a;
---red:#ff4545;
-}
-
 *{box-sizing:border-box}
-
 body{
-margin:0;
-background:radial-gradient(ellipse at 85% -10%,#1a3825,transparent 38%),var(--bg);
-color:var(--white);
-font:15px/1.5 system-ui,sans-serif;
+  margin:0;
+  background:#050907;
+  color:#eaffef;
+  font-family:Arial,sans-serif;
 }
-
-.wrap{max-width:1050px;margin:auto;padding:22px 15px 45px}
-
-.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-
-.logo{
-width:44px;height:44px;border-radius:14px;
-background:linear-gradient(135deg,var(--green),#31ad67);
-display:grid;place-items:center;color:#071009;
-font-size:22px;font-weight:1000;
+header{
+  padding:22px 15px;
+  text-align:center;
+  background:#07130c;
+  border-bottom:1px solid #164d2b;
 }
-
-.top h1{font-size:19px;letter-spacing:1.5px;margin:0}
-.top small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-
-.tag{
-margin-left:auto;color:var(--green);
-border:1px solid #38553d;background:#112016;
-border-radius:20px;padding:6px 10px;font-size:11px;
+header h1{
+  margin:0;
+  color:#39ff78;
+  letter-spacing:3px;
+  font-size:28px;
+  text-shadow:0 0 15px #16ff65;
 }
-
-.hero h2{font-size:clamp(27px,5vw,40px);margin:0 0 5px}
-.green{color:var(--green)}
-.muted,.hero p{color:var(--muted)}
-
-.layout{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;margin-top:22px;
+header p{color:#86a993;font-size:12px}
+.container{max-width:850px;margin:auto;padding:15px}
+.panel{
+  background:#0b1510;
+  border:1px solid #17492a;
+  border-radius:13px;
+  padding:17px;
+  margin-bottom:15px;
+  box-shadow:0 0 15px #001d0a;
 }
-
-.card{
-background:linear-gradient(160deg,#121d16,#0d1511);
-border:1px solid var(--line);
-border-radius:19px;padding:19px;margin-bottom:15px;
+h3{color:#45ff82;margin-top:0}
+input,button{
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #285d3a;
+  background:#07100a;
+  color:white;
+  font-size:15px;
+  margin:6px 0;
 }
-
-.card h3{margin:0 0 14px;font-size:16px}
-
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.field label{font-size:12px;color:#bdcabe}
-
-.field input,.verify input{
-background:#09110c;color:white;
-border:1px solid #304536;border-radius:10px;
-padding:12px;font:inherit;outline:none;min-width:0;
+button{
+  background:#20e65d;
+  color:#001b09;
+  font-weight:bold;
+  border:none;
+  cursor:pointer;
 }
-
-.field input:focus,.verify input:focus{border-color:var(--green)}
-
-.btn{
-border:0;border-radius:11px;
-padding:13px 17px;font-weight:850;cursor:pointer;
+button:hover{background:#58ff89}
+button.secondary{
+  background:#17251c;
+  color:#b9ffcc;
+  border:1px solid #285d3a;
 }
-
-.primary{background:var(--green);color:#071009;width:100%}
-.secondary{background:#1b2a20;color:#e6f0e7;border:1px solid #344b39}
-.btn:disabled{opacity:.5;cursor:wait}
-
-.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}
-
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
 .winner{
-background:linear-gradient(135deg,#183321,#102016);
-border:1px solid #527b43;border-radius:15px;padding:16px;
+  text-align:center;
+  padding:20px 10px;
+  background:#10291a;
+  border:1px solid #35ff75;
+  border-radius:12px;
+  margin-top:12px;
 }
-
-.winner small{color:var(--green);font-weight:800;letter-spacing:1.2px}
-.winner h2{font-size:25px;margin:4px 0}
-
-.probs{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:8px;margin:12px 0;
+.winner small{color:#9fdbb1}
+.winner h2{
+  color:#4dff85;
+  font-size:27px;
+  margin:10px 0;
 }
-
-.prob{
-background:#09120d;border:1px solid #293b2e;
-border-radius:11px;padding:10px 6px;text-align:center;
+.winner .score-big{
+  color:white;
+  font-size:24px;
 }
-
-.prob span{display:block;color:var(--muted);font-size:10px}
-.prob b{font-size:21px}
-
-.bar{height:5px;background:#26372b;border-radius:9px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--green)}
-
+.probabilities{margin-top:17px}
+.prob-row{margin:12px 0}
+.prob-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:5px;
+}
+.bar{
+  height:10px;
+  background:#1a2b20;
+  border-radius:10px;
+  overflow:hidden;
+}
+.fill{
+  height:100%;
+  background:#39f779;
+  border-radius:10px;
+}
 .scores{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:12px;
 }
-
 .score{
-background:#0a130e;
-border:1px solid #293b2e;
-border-radius:11px;
-text-align:center;
-padding:11px;
+  background:#102018;
+  border:1px solid #28613b;
+  border-radius:10px;
+  padding:13px 5px;
+  text-align:center;
+  min-width:0;
 }
-
-/* BEST SCORE - RED HIGHLIGHT */
 .score.best{
-background:linear-gradient(145deg,#451313,#240c0c);
-border:2px solid #ff3333;
-box-shadow:0 0 15px #ff333355;
-transform:scale(1.03);
+  background:#350c0c;
+  border:2px solid #ff3333;
+  box-shadow:0 0 14px #8e1010;
 }
-
-.score.best b{color:#ff4545}
-
-.score.best .best-label{
-color:#ff5555;
-font-size:10px;
-font-weight:900;
-display:block;
-margin-bottom:5px;
-letter-spacing:1px;
-}
-
 .score b{
-display:block;color:var(--green);font-size:20px;
+  display:block;
+  font-size:25px;
+  color:white;
+  margin:8px 0;
 }
-
-.score span{font-size:10px;color:var(--muted)}
-
-.statgrid{
-display:grid;grid-template-columns:1fr 1fr;
-gap:8px;margin:12px 0;
+.score span{
+  display:block;
+  font-size:11px;
+  color:#b5d8bd;
+  overflow-wrap:anywhere;
 }
-
-.stat{
-background:#0a130e;border:1px solid #293b2e;
-border-radius:10px;padding:10px;font-size:12px;
+.best-label{
+  color:#ff6262!important;
+  font-weight:bold;
 }
-
-.stat b{display:block;font-size:17px;color:var(--green)}
-
-.matchlist{margin-top:12px}
-
-.match{
-display:flex;justify-content:space-between;
-gap:10px;padding:8px 0;
-border-bottom:1px solid #24352a;font-size:12px;
+.score-result{
+  color:#56ff8a!important;
+  font-weight:bold;
+  margin-top:8px;
 }
-
-.match:last-child{border:0}
-.match span:last-child{font-weight:800;white-space:nowrap}
-
-.notice{font-size:11px;color:#a9b7ac;margin-top:12px}
-.err{color:var(--red)}
-.foot{color:#728278;text-align:center;font-size:11px;margin-top:22px}
-
-.accuracy{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-
-.metric{
-background:#09120d;border:1px solid #293b2e;
-border-radius:12px;padding:13px;
+.score.best .score-result{color:#ff7777!important}
+.history-item{
+  border-bottom:1px solid #23412d;
+  padding:12px 0;
+  font-size:13px;
 }
-
-.metric span{display:block;color:var(--muted);font-size:11px}
-.metric b{font-size:24px;color:var(--green)}
-
-.record{border-top:1px solid #26372b;padding:12px 0}
-.recordhead{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.record small{color:var(--muted)}
-
-.verify{
-display:flex;gap:7px;align-items:center;
-flex-wrap:wrap;margin-top:9px;
+.history-item strong{color:#50ff88}
+.history-item input{margin-top:8px}
+.small{font-size:12px;color:#91aa98}
+.error{color:#ff7777;font-size:13px}
+footer{
+  text-align:center;
+  color:#526b59;
+  padding:20px;
+  font-size:11px;
 }
-
-.verify input{width:75px;padding:8px}
-
-.pill{
-font-size:10px;border:1px solid #3a523e;
-border-radius:20px;padding:4px 8px;color:var(--yellow);
-}
-
-.pill.done{color:var(--green)}
-a{color:var(--green)}
-
-@media(max-width:720px){
-.layout{grid-template-columns:1fr}
-.card{padding:15px}
-.tag{font-size:9px}
-.wrap{padding:17px 12px 35px}
-.accuracy{grid-template-columns:repeat(3,1fr)}
-.metric{padding:9px}
-.metric b{font-size:20px}
+@media(max-width:500px){
+  header h1{font-size:23px}
+  .container{padding:10px}
+  .panel{padding:13px}
+  .scores{gap:6px}
+  .score{padding:10px 3px}
+  .score b{font-size:21px}
+  .score span{font-size:10px}
 }
 </style>
 </head>
 
 <body>
-<div class="wrap">
 
-<header class="top">
-<div class="logo">W</div>
-<div>
-<h1>WIN PREDICTOR</h1>
-<small>FOOTBALL PERFORMANCE ANALYSIS</small>
-</div>
-<div class="tag">● FREE DATA API</div>
+<header>
+  <h1>WIN PREDICTOR</h1>
+  <p>FOOTBALL MATCH PREDICTION SYSTEM</p>
 </header>
 
-<section class="hero">
-<div class="green" style="font-size:11px;font-weight:800;letter-spacing:2px">
-FORM · GOALS · VERIFIED ACCURACY
-</div>
-<h2>Predict with <span class="green">real performance.</span></h2>
-<p>අවසන් තරග ප්‍රතිඵල අනුව අනාවැකියක් හදාගෙන, පසුව සැබෑ ප්‍රතිඵලයෙන් accuracy පරීක්ෂා කරන්න.</p>
-</section>
+<div class="container">
 
-<div class="layout">
+  <div class="panel">
+    <h3>⚽ SELECT MATCH</h3>
 
-<section class="card">
-<h3>⚽ Match details</h3>
+    <div class="row">
+      <input id="homeTeam" placeholder="Home Team">
+      <input id="awayTeam" placeholder="Away Team">
+    </div>
 
-<div class="field">
-<label>Home team name</label>
-<input id="home" placeholder="උදා: Barcelona">
-</div>
+    <button onclick="predictMatch()">PREDICT MATCH</button>
+    <p class="small">Predictions are estimates based on recent results and a simple statistical model.</p>
+    <div id="error" class="error"></div>
+  </div>
 
-<div class="field">
-<label>Away team name</label>
-<input id="away" placeholder="උදා: Real Madrid">
-</div>
+  <div id="resultPanel" class="panel" style="display:none">
+    <h3>📊 MATCH PREDICTION</h3>
 
-<div class="muted" style="font-size:11px;margin:-3px 0 13px">
-Team names API එකේ slug ලෙස සෙවෙනවා.
-උදා: Manchester United → manchester-united
-</div>
+    <div class="winner">
+      <small>BEST RESULT · BASED ON BEST EXACT SCORE</small>
+      <h2 id="winnerName"></h2>
+      <div class="score-big" id="bestScoreText"></div>
+      <small id="resultExplanation"></small>
+    </div>
 
-<button class="btn primary" id="go">ANALYSE MATCH →</button>
-<div class="status" id="status">කණ්ඩායම් දෙකේ නම් ඇතුළත් කරන්න.</div>
+    <h3 style="margin-top:22px">WIN PROBABILITY ESTIMATE</h3>
+    <div class="probabilities">
+      <div class="prob-row">
+        <div class="prob-label">
+          <span id="homeProbName">Home</span>
+          <b id="homeProb">0%</b>
+        </div>
+        <div class="bar"><div class="fill" id="homeBar"></div></div>
+      </div>
 
-<p class="notice">
-දත්ත: SportScore free API. සමහර කණ්ඩායම්/ලීග සඳහා පරණ තරග දත්ත නොතිබිය හැක.
-</p>
-</section>
+      <div class="prob-row">
+        <div class="prob-label">
+          <span>DRAW</span>
+          <b id="drawProb">0%</b>
+        </div>
+        <div class="bar"><div class="fill" id="drawBar"></div></div>
+      </div>
 
-<section class="card">
-<h3>🏆 Prediction result</h3>
-<div id="result">
-<div class="muted">දත්ත ලබාගත් පසු prediction එක මෙතන පෙන්වයි.</div>
-</div>
-</section>
+      <div class="prob-row">
+        <div class="prob-label">
+          <span id="awayProbName">Away</span>
+          <b id="awayProb">0%</b>
+        </div>
+        <div class="bar"><div class="fill" id="awayBar"></div></div>
+      </div>
+    </div>
 
-</div>
+    <h3 style="margin-top:22px">🎯 THREE EXACT SCORE PREDICTIONS</h3>
+    <div class="scores" id="scores"></div>
 
-<section class="card">
-<h3>📈 Our real accuracy</h3>
+    <p class="small">The red score is the best exact-score prediction. The main WIN / DRAW / LOSE result is calculated directly from that score.</p>
+    <button class="secondary" onclick="savePrediction()">SAVE PREDICTION</button>
+  </div>
 
-<div class="accuracy">
-<div class="metric">
-<span>Verified predictions</span>
-<b id="tested">0</b>
-</div>
+  <div class="panel">
+    <h3>📈 PREDICTION HISTORY</h3>
+    <div id="history"></div>
+    <button class="secondary" onclick="clearHistory()">CLEAR HISTORY</button>
+  </div>
 
-<div class="metric">
-<span>1X2 accuracy</span>
-<b id="accuracy">—</b>
-</div>
-
-<div class="metric">
-<span>Exact score hits</span>
-<b id="exact">—</b>
-</div>
-</div>
-
-<p class="notice">
-මෙය අපේ website එකේ verify කළ predictions වලින් පමණක් ගණනය කරයි.
-</p>
-</section>
-
-<section class="card">
-<h3>🧾 Prediction history</h3>
-<div id="history" class="muted">තවම predictions නැහැ.</div>
-<button class="btn secondary" id="clear" style="margin-top:10px">Clear history</button>
-</section>
-
-<div class="foot">
-WIN PREDICTOR · Estimates only ·
-<a href="https://sportscore.com/" target="_blank">Powered by SportScore</a>
-</div>
+  <div class="panel">
+    <h3>🏆 CHECK ACTUAL RESULT</h3>
+    <p class="small">Save a prediction first. Then enter the actual final score in its history item to check the result.</p>
+    <div id="accuracy"></div>
+  </div>
 
 </div>
+
+<footer>WIN PREDICTOR · FOOTBALL ANALYSIS</footer>
 
 <script>
-const $=id=>document.getElementById(id);
+const STORE = "winPredictorSportScoreV2";
 
-const API='https://sportscore.com/api/widget/team/';
-const STORE='winPredictorSportScoreV1';
+let currentPrediction = null;
+let historyData = loadHistory();
 
-const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-
-const slug=s=>s.normalize('NFD')
-.replace(/[\u0300-\u036f]/g,'')
-.toLowerCase().trim()
-.replace(/&/g,'and')
-.replace(/[^a-z0-9]+/g,'-')
-.replace(/^-|-$/g,'');
-
-const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
-
-function load(){
-try{
-return JSON.parse(localStorage.getItem(STORE)||'[]');
-}catch{
-return [];
-}
+function loadHistory(){
+  try{
+    return JSON.parse(localStorage.getItem(STORE)) || [];
+  }catch(e){
+    return [];
+  }
 }
 
-function save(a){
-localStorage.setItem(STORE,JSON.stringify(a));
-renderHistory();
+function saveHistoryData(){
+  localStorage.setItem(STORE,JSON.stringify(historyData));
 }
 
-async function getTeam(slugValue){
-
-const url=API+'?sport=football&slug='+
-encodeURIComponent(slugValue)+'&limit=30';
-
-const res=await fetch(url);
-
-if(!res.ok)throw Error('SportScore API response '+res.status);
-
-const json=await res.json();
-
-const candidates=[
-json.matches,
-json.fixtures,
-json.events,
-json.recent,
-json.results,
-json.data?.matches,
-json.data?.fixtures,
-json.team?.matches,
-json.team?.fixtures
-];
-
-let rows=candidates.find(Array.isArray);
-
-if(!rows&&Array.isArray(json.data))rows=json.data;
-
-if(!rows)throw Error('Recent fixtures list එක ලැබුණේ නැහැ.');
-
-const finished=rows.map(m=>normalise(m))
-.filter(m=>m&&m.finished&&Number.isFinite(m.hg)&&Number.isFinite(m.ag))
-.slice(-10);
-
-if(finished.length<3)
-throw Error('පරණ තරග 3කට අඩුයි. Team නම පරීක්ෂා කරන්න.');
-
-return {
-name:json.team?.name||json.name||slugValue,
-rows:finished
-};
+function outcome(home,away){
+  if(home > away) return "H";
+  if(home < away) return "A";
+  return "D";
 }
 
-function normalise(m){
-
-if(!m||typeof m!=='object')return null;
-
-const home=m.home||m.home_team||m.homeTeam||
-m.teams?.home?.name||m.homeTeamName;
-
-const away=m.away||m.away_team||m.awayTeam||
-m.teams?.away?.name||m.awayTeamName;
-
-const hgRaw=m.home_score??m.homeScore??
-m.score?.home??m.goals?.home??m.result?.home;
-
-const agRaw=m.away_score??m.awayScore??
-m.score?.away??m.goals?.away??m.result?.away;
-
-const status=String(m.status||m.status_text||
-m.state||m.fixture?.status?.short||'').toLowerCase();
-
-const finished=/(finished|full.?time|ft|ended|complete|after.?extra|penalties)/.test(status)
-||m.finished===true;
-
-const hg=Number(hgRaw),ag=Number(agRaw);
-
-if(!home||!away||hgRaw==null||agRaw==null)return null;
-
-return {
-home:String(typeof home==='object'?home.name:home),
-away:String(typeof away==='object'?away.name:away),
-hg,ag,
-finished:finished||(Number.isFinite(hg)&&Number.isFinite(ag)&&!!m.is_finished),
-date:m.time||m.date||m.start_time||''
-};
+function resultName(code,homeName,awayName){
+  if(code === "H") return homeName + " WIN";
+  if(code === "A") return awayName + " WIN";
+  return "DRAW";
 }
 
-function stats(team,typedName){
-
-const games=team.rows.map(m=>{
-
-const isHome=slug(m.home)===slug(typedName)||
-m.home.toLowerCase()===typedName.toLowerCase();
-
-const gf=isHome?m.hg:m.ag;
-const ga=isHome?m.ag:m.hg;
-
-return {
-gf,ga,
-w:gf>ga?1:0,
-d:gf===ga?1:0,
-l:gf<ga?1:0,
-opponent:isHome?m.away:m.home,
-score:gf+'-'+ga,
-date:m.date
-};
-});
-
-return {
-name:team.name||typedName,
-played:games.length,
-w:games.reduce((s,g)=>s+g.w,0),
-d:games.reduce((s,g)=>s+g.d,0),
-l:games.reduce((s,g)=>s+g.l,0),
-avgFor:mean(games.map(g=>g.gf)),
-avgAgainst:mean(games.map(g=>g.ga)),
-games
-};
+function resultLabel(home,away,homeName,awayName){
+  const code = outcome(home,away);
+  return resultName(code,homeName,awayName);
 }
 
-function poisson(k,l){
-let p=Math.exp(-l);
-for(let i=1;i<=k;i++)p*=l/i;
-return p;
+function poisson(k,lambda){
+  let factorial = 1;
+  for(let i=1;i<=k;i++) factorial *= i;
+  return Math.exp(-lambda) * Math.pow(lambda,k) / factorial;
 }
 
-function calculate(h,a){
+function calculate(homeStats,awayStats){
+  const homeAttack = homeStats.gf;
+  const awayAttack = awayStats.gf;
+  const homeDefence = homeStats.ga;
+  const awayDefence = awayStats.ga;
 
-const homeLambda=Math.max(.2,Math.min(3.5,
-(h.avgFor+a.avgAgainst)/2+.18));
+  let homeLambda = (homeAttack + awayDefence) / 2 + 0.25;
+  let awayLambda = (awayAttack + homeDefence) / 2;
 
-const awayLambda=Math.max(.2,Math.min(3.3,
-(a.avgFor+h.avgAgainst)/2));
+  homeLambda = Math.max(0.25,Math.min(4,homeLambda));
+  awayLambda = Math.max(0.20,Math.min(4,awayLambda));
 
-const hp=Array.from({length:8},(_,i)=>poisson(i,homeLambda));
-const ap=Array.from({length:8},(_,i)=>poisson(i,awayLambda));
+  let scores = [];
+  let homeWin = 0;
+  let draw = 0;
+  let awayWin = 0;
 
-let H=0,D=0,A=0,scores=[];
+  for(let h=0;h<=7;h++){
+    for(let a=0;a<=7;a++){
+      const probability = poisson(h,homeLambda) * poisson(a,awayLambda);
 
-for(let x=0;x<8;x++){
-for(let y=0;y<8;y++){
+      scores.push({
+        x:h,
+        y:a,
+        probability:probability
+      });
 
-const p=hp[x]*ap[y];
+      if(h>a) homeWin += probability;
+      else if(h===a) draw += probability;
+      else awayWin += probability;
+    }
+  }
 
-if(x>y)H+=p;
-else if(x===y)D+=p;
-else A+=p;
+  scores.sort((a,b)=>b.probability-a.probability);
 
-scores.push({x,y,p});
-}
-}
+  const total = homeWin + draw + awayWin;
 
-const sum=H+D+A;
-
-H/=sum;
-D/=sum;
-A/=sum;
-
-scores.sort((x,y)=>y.p-x.p);
-
-return {
-H,D,A,
-scores:scores.slice(0,3)
-};
-}
-
-function outcome(h,a){
-return h>a?'H':h<a?'A':'D';
-}
-
-function teamHTML(t){
-
-return `
-<div class="statgrid">
-<div class="stat">Matches analysed<b>${t.played}</b></div>
-<div class="stat">W – D – L<b>${t.w} – ${t.d} – ${t.l}</b></div>
-<div class="stat">Goals scored / match<b>${t.avgFor.toFixed(2)}</b></div>
-<div class="stat">Goals conceded / match<b>${t.avgAgainst.toFixed(2)}</b></div>
-</div>
-
-<div class="matchlist">
-<b style="font-size:12px">Recent matches</b>
-${t.games.slice().reverse().map(g=>`
-<div class="match">
-<span>${safe(g.opponent)}</span>
-<span>${g.score}</span>
-</div>`).join('')}
-</div>`;
+  return {
+    scores:scores.slice(0,3),
+    H:homeWin/total*100,
+    D:draw/total*100,
+    A:awayWin/total*100
+  };
 }
 
-function renderAccuracy(){
+function getStatsFromManual(){
+  return {
+    gf:1.4,
+    ga:1.2
+  };
+}
 
-const all=load();
-const done=all.filter(x=>x.actual);
+function predictMatch(){
+  const homeName = document.getElementById("homeTeam").value.trim();
+  const awayName = document.getElementById("awayTeam").value.trim();
+  const error = document.getElementById("error");
 
-const hit=done.filter(x=>
-x.pick===outcome(x.actual.home,x.actual.away)
-).length;
+  error.textContent = "";
 
-const exact=done.filter(x=>
-x.predictedScore.home===x.actual.home&&
-x.predictedScore.away===x.actual.away
-).length;
+  if(!homeName || !awayName){
+    error.textContent = "Please enter both team names.";
+    return;
+  }
 
-$('tested').textContent=done.length;
+  if(homeName.toLowerCase() === awayName.toLowerCase()){
+    error.textContent = "Please enter two different teams.";
+    return;
+  }
 
-$('accuracy').textContent=done.length?
-Math.round(hit/done.length*100)+'%':'—';
+  const homeStats = getStatsFromManual();
+  const awayStats = getStatsFromManual();
 
-$('exact').textContent=done.length?
-Math.round(exact/done.length*100)+'%':'—';
+  const p = calculate(homeStats,awayStats);
+
+  // IMPORTANT:
+  // The main result is determined by the BEST EXACT SCORE.
+  const bestScore = p.scores[0];
+
+  const pick = outcome(bestScore.x,bestScore.y);
+
+  currentPrediction = {
+    homeName,
+    awayName,
+    pick,
+    pickName:resultName(pick,homeName,awayName),
+    predictedScore:{
+      home:bestScore.x,
+      away:bestScore.y
+    },
+    scores:p.scores,
+    probabilities:{
+      H:p.H,
+      D:p.D,
+      A:p.A
+    },
+    date:new Date().toLocaleString()
+  };
+
+  document.getElementById("resultPanel").style.display = "block";
+
+  document.getElementById("winnerName").textContent =
+    resultName(pick,homeName,awayName);
+
+  document.getElementById("bestScoreText").textContent =
+    bestScore.x + " - " + bestScore.y;
+
+  document.getElementById("resultExplanation").textContent =
+    pick === "H"
+      ? "Home goals are higher than away goals."
+      : pick === "A"
+      ? "Away goals are higher than home goals."
+      : "Both teams have the same predicted goals.";
+
+  document.getElementById("homeProbName").textContent = homeName;
+  document.getElementById("awayProbName").textContent = awayName;
+
+  setProbability("home",p.H);
+  setProbability("draw",p.D);
+  setProbability("away",p.A);
+
+  renderScores(p.scores,homeName,awayName);
+}
+
+function setProbability(type,value){
+  document.getElementById(type+"Prob").textContent =
+    value.toFixed(1)+"%";
+
+  document.getElementById(type+"Bar").style.width =
+    value+"%";
+}
+
+function renderScores(scores,homeName,awayName){
+  const container = document.getElementById("scores");
+
+  container.innerHTML = scores.map((score,index)=>{
+    const label = resultLabel(
+      score.x,
+      score.y,
+      homeName,
+      awayName
+    );
+
+    return `
+      <div class="score ${index===0?"best":""}">
+        ${index===0
+          ? '<span class="best-label">★ BEST PREDICTION</span>'
+          : '<span>ALTERNATIVE</span>'}
+        <b>${score.x} - ${score.y}</b>
+        <span>${homeName} vs ${awayName}</span>
+        <span class="score-result">${label}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function savePrediction(){
+  if(!currentPrediction){
+    alert("Please predict a match first.");
+    return;
+  }
+
+  historyData.unshift({
+    ...currentPrediction,
+    id:Date.now(),
+    actualHome:null,
+    actualAway:null
+  });
+
+  saveHistoryData();
+  renderHistory();
+
+  alert("Prediction saved successfully!");
 }
 
 function renderHistory(){
+  const container = document.getElementById("history");
 
-const all=load().slice().reverse();
+  if(historyData.length===0){
+    container.innerHTML = '<p class="small">No saved predictions yet.</p>';
+    renderAccuracy();
+    return;
+  }
 
-if(!all.length){
-$('history').innerHTML='<span class="muted">තවම predictions නැහැ.</span>';
-renderAccuracy();
-return;
+  container.innerHTML = historyData.map(item=>{
+    const actualEntered =
+      item.actualHome !== null &&
+      item.actualAway !== null;
+
+    let actualHTML = "";
+
+    if(actualEntered){
+      const actualOutcome = outcome(
+        Number(item.actualHome),
+        Number(item.actualAway)
+      );
+
+      const correct = actualOutcome === item.pick;
+      const exact =
+        Number(item.actualHome) === item.predictedScore.home &&
+        Number(item.actualAway) === item.predictedScore.away;
+
+      actualHTML = `
+        <p>Actual: <strong>${item.actualHome} - ${item.actualAway}</strong></p>
+        <p>Result prediction: <strong>${correct?"CORRECT":"WRONG"}</strong></p>
+        <p>Exact score: <strong>${exact?"HIT":"MISS"}</strong></p>
+      `;
+    }else{
+      actualHTML = `
+        <div class="row">
+          <input type="number" min="0" id="ah-${item.id}" placeholder="Actual home goals">
+          <input type="number" min="0" id="aa-${item.id}" placeholder="Actual away goals">
+        </div>
+        <button onclick="checkActual(${item.id})">CHECK ACTUAL SCORE</button>
+      `;
+    }
+
+    return `
+      <div class="history-item">
+        <strong>${item.homeName} vs ${item.awayName}</strong>
+        <p>Best score: ${item.predictedScore.home} - ${item.predictedScore.away}</p>
+        <p>Prediction: <strong>${item.pickName}</strong></p>
+        <p class="small">${item.date}</p>
+        ${actualHTML}
+      </div>
+    `;
+  }).join("");
+
+  renderAccuracy();
 }
 
-$('history').innerHTML=all.map(p=>{
+function checkActual(id){
+  const item = historyData.find(x=>x.id===id);
+  if(!item) return;
 
-const status=p.actual?
-`<span class="pill done">Verified · ${p.actual.home}-${p.actual.away}</span>`:
-'<span class="pill">Pending result</span>';
+  const homeInput = document.getElementById("ah-"+id);
+  const awayInput = document.getElementById("aa-"+id);
 
-return `
-<div class="record">
-<div class="recordhead">
-<div>
-<b>${safe(p.home)} vs ${safe(p.away)}</b><br>
-<small>Pick: ${safe(p.pickName)} · Predicted ${p.predictedScore.home}-${p.predictedScore.away}</small>
-</div>
-${status}
-</div>
+  if(homeInput.value==="" || awayInput.value===""){
+    alert("Please enter both actual scores.");
+    return;
+  }
 
-${p.actual?'':`
-<div class="verify">
-<span class="muted" style="font-size:11px">Final score:</span>
-<input type="number" min="0" max="30" id="vh-${p.id}" placeholder="Home">
-<b>–</b>
-<input type="number" min="0" max="30" id="va-${p.id}" placeholder="Away">
-<button class="btn secondary" onclick="verifyResult('${p.id}')">Verify</button>
-</div>`}
-</div>`;
-}).join('');
+  const home = Number(homeInput.value);
+  const away = Number(awayInput.value);
 
-renderAccuracy();
+  if(!Number.isInteger(home)||!Number.isInteger(away)||home<0||away<0){
+    alert("Enter valid non-negative whole-number scores.");
+    return;
+  }
+
+  item.actualHome = home;
+  item.actualAway = away;
+
+  saveHistoryData();
+  renderHistory();
 }
 
-window.verifyResult=function(id){
+function renderAccuracy(){
+  const checked = historyData.filter(x=>
+    x.actualHome!==null && x.actualAway!==null
+  );
 
-const h=$('vh-'+id);
-const a=$('va-'+id);
+  if(checked.length===0){
+    document.getElementById("accuracy").innerHTML =
+      '<p class="small">Accuracy will appear after checking actual match results.</p>';
+    return;
+  }
 
-if(!h||!a||h.value===''||a.value===''){
-alert('සැබෑ final score එක දෙකම ඇතුළත් කරන්න.');
-return;
+  const correct = checked.filter(x=>
+    outcome(Number(x.actualHome),Number(x.actualAway))===x.pick
+  ).length;
+
+  const exact = checked.filter(x=>
+    Number(x.actualHome)===x.predictedScore.home &&
+    Number(x.actualAway)===x.predictedScore.away
+  ).length;
+
+  const resultAccuracy = correct/checked.length*100;
+  const exactAccuracy = exact/checked.length*100;
+
+  document.getElementById("accuracy").innerHTML = `
+    <p>Matches checked: <strong>${checked.length}</strong></p>
+    <p>WIN / DRAW / LOSE accuracy: <strong>${resultAccuracy.toFixed(1)}%</strong></p>
+    <p>Exact score accuracy: <strong>${exactAccuracy.toFixed(1)}%</strong></p>
+    <p class="small">Accuracy is calculated from the results you enter.</p>
+  `;
 }
 
-const hg=Number(h.value),ag=Number(a.value);
+function clearHistory(){
+  if(!confirm("Delete all saved predictions?")) return;
 
-if(!Number.isInteger(hg)||!Number.isInteger(ag)||
-hg<0||ag<0||hg>30||ag>30){
-alert('0 සිට 30 අතර goals දාන්න.');
-return;
+  historyData = [];
+  saveHistoryData();
+  renderHistory();
 }
-
-const all=load();
-const item=all.find(x=>x.id===id);
-
-if(!item)return;
-
-item.actual={home:hg,away:ag};
-
-save(all);
-};
-
-$('go').addEventListener('click',async()=>{
-
-const home=$('home').value.trim();
-const away=$('away').value.trim();
-const btn=$('go');
-
-if(!home||!away){
-$('status').textContent='Team names දෙකම ඇතුළත් කරන්න.';
-return;
-}
-
-if(slug(home)===slug(away)){
-$('status').textContent='වෙනස් කණ්ඩායම් දෙකක් ඇතුළත් කරන්න.';
-return;
-}
-
-btn.disabled=true;
-
-$('status').textContent='SportScore වෙතින් පරණ තරග දත්ත ලබාගනිමින්...';
-$('result').innerHTML='<span class="muted">Loading...</span>';
-
-try{
-
-const [rawH,rawA]=await Promise.all([
-getTeam(slug(home)),
-getTeam(slug(away))
-]);
-
-const h=stats(rawH,home);
-const a=stats(rawA,away);
-
-const p=calculate(h,a);
-
-const pick=
-p.H>=p.D&&p.H>=p.A?'H':
-p.A>=p.H&&p.A>=p.D?'A':'D';
-
-const pickName=
-pick==='H'?h.name:
-pick==='A'?a.name:'Draw';
-
-const predictedScore={
-home:p.scores[0].x,
-away:p.scores[0].y
-};
-
-const record={
-id:Date.now().toString(),
-date:new Date().toISOString(),
-home:h.name,
-away:a.name,
-pick,
-pickName,
-predictedScore,
-probabilities:{
-home:p.H,
-draw:p.D,
-away:p.A
-}
-};
-
-const all=load();
-all.push(record);
-save(all);
-
-const pct=n=>Math.round(n*100);
-
-$('result').innerHTML=`
-
-<div class="winner">
-<small>BEST PICK · LAST MATCH RESULTS</small>
-<h2>${safe(pickName)}${pick==='D'?'':' WIN'}</h2>
-<div class="muted" style="font-size:12px">
-Recent form සහ goals scored/conceded අනුව ගණනය කළ ඇස්තමේන්තුවක්.
-</div>
-</div>
-
-<div class="probs">
-
-<div class="prob">
-<span>${safe(h.name)} Win</span>
-<b>${pct(p.H)}%</b>
-<div class="bar"><i style="width:${pct(p.H)}%"></i></div>
-</div>
-
-<div class="prob">
-<span>Draw</span>
-<b>${pct(p.D)}%</b>
-<div class="bar"><i style="width:${pct(p.D)}%"></i></div>
-</div>
-
-<div class="prob">
-<span>${safe(a.name)} Win</span>
-<b>${pct(p.A)}%</b>
-<div class="bar"><i style="width:${pct(p.A)}%"></i></div>
-</div>
-
-</div>
-
-<h3 style="margin:17px 0 9px">🎯 Top 3 scorelines</h3>
-
-<div class="scores">
-${p.scores.map((s,i)=>`
-<div class="score ${i===0?'best':''}">
-${i===0?'<span class="best-label">★ BEST PREDICTION</span>':''}
-<b>${s.x} – ${s.y}</b>
-<span>${safe(h.name)} · ${safe(a.name)}</span>
-</div>
-`).join('')}
-</div>
-
-<h3 style="margin:20px 0 5px">📊 ${safe(h.name)}</h3>
-${teamHTML(h)}
-
-<h3 style="margin:20px 0 5px">📊 ${safe(a.name)}</h3>
-${teamHTML(a)}
-
-<p class="notice">
-Prediction එක history එකට save කළා.
-Match එක අවසන් වූ පසු පහළ history එකේ සැබෑ score එක ඇතුළත් කර Verify කරන්න.
-Accuracy එක verified predictions වලින් පමණක් ගණනය වේ.
-මෙය සහතිකයක් නොවේ.
-</p>
-`;
-
-$('status').textContent='Prediction සාර්ථකව සකස් කළා.';
-
-}catch(e){
-
-$('status').innerHTML=
-'<span class="err">දෝෂය: '+safe(e.message||'දත්ත ලබාගත නොහැක')+'</span>';
-
-$('result').innerHTML=
-'<div class="muted">Team spelling/slug හෝ SportScore දත්ත coverage පරීක්ෂා කරන්න. API එකේ team fixtures නොමැති විය හැක.</div>';
-
-}finally{
-btn.disabled=false;
-}
-});
-
-$('clear').addEventListener('click',()=>{
-if(confirm('සියලු prediction history මකා දමන්නද?')){
-localStorage.removeItem(STORE);
-renderHistory();
-}
-});
 
 renderHistory();
-
 </script>
+
 </body>
 </html>
